@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XlorobLauncher</title>
+<meta name="description" content="XlorobLauncher — бесплатный лаунчер для Windows: сборки на Vanilla, Fabric, Quilt и Forge, моды из Modrinth, вход по нику или через Microsoft.">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z' fill='%23111' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M16 10v12M10 16h12' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* VOICE  спокойный продуктовый сайт, как экран настроек iOS
+   IDEA   сам лаунчер: пиксельный пейзаж по времени суток, поверх — стекло
+   PICTURE окно лаунчера в стеклянной рамке, сквозь которое виден тот же пейзаж
+   COLOUR небо по часам посетителя, стекло тёмное/светлое, акцент #0a84ff
+   TYPE   системный шрифт, заголовки 650–700
+   LAYOUT шапка-полоса, герой-панель, окно на всю ширину, сетка 3×2, два столбца, Telegram, подвал */
+:root{
+  color-scheme:dark;
+  --ink:#f5f5f7;--ink2:rgba(235,235,245,.72);--ink3:rgba(235,235,245,.5);
+  --glass:rgba(22,22,26,.52);--glass2:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);--edge2:rgba(255,255,255,.08);
+  --accent:#0a84ff;--accent-h:#409cff;--btn2:rgba(255,255,255,.14);--btn2-h:rgba(255,255,255,.22);
+  --bg:#0b1026;--r:26px
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme=dark]){color-scheme:light;--ink:#1c1c1e;--ink2:rgba(28,28,30,.72);--ink3:rgba(28,28,30,.52);--glass:rgba(255,255,255,.58);--glass2:rgba(0,0,0,.045);--edge:rgba(255,255,255,.7);--edge2:rgba(0,0,0,.07);--btn2:rgba(0,0,0,.07);--btn2-h:rgba(0,0,0,.12);--bg:#9fd0f7}
+}
+:root[data-theme=light]{color-scheme:light;--ink:#1c1c1e;--ink2:rgba(28,28,30,.72);--ink3:rgba(28,28,30,.52);--glass:rgba(255,255,255,.58);--glass2:rgba(0,0,0,.045);--edge:rgba(255,255,255,.7);--edge2:rgba(0,0,0,.07);--btn2:rgba(0,0,0,.07);--btn2-h:rgba(0,0,0,.12);--bg:#9fd0f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+#sky{position:fixed;inset:0;width:100vw;height:100lvh;image-rendering:pixelated;image-rendering:crisp-edges;z-index:-1;display:block}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--edge2);box-shadow:inset 0 1px 0 var(--edge);border-radius:var(--r)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:clamp(14px,2.4vw,26px) 0}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;padding:12px 0}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;margin-right:auto}
+.brand svg{width:28px;height:28px;flex:none}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-size:15px;padding:0 14px;height:40px;display:inline-flex;align-items:center;border-radius:999px;color:var(--ink2)}
+.nav a:hover{color:var(--ink);background:var(--btn2)}
+.nav .tg{width:40px;padding:0;justify-content:center}
+.nav .tg svg{width:22px;height:22px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-h)}
+.btn.sec{background:var(--btn2);color:var(--ink)}
+.btn.sec:hover{background:var(--btn2-h)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(40px,7vw,68px)}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink3);margin:0;padding:0;list-style:none}
+.meta b{font-weight:600;color:var(--ink2)}
+
+/* window mock */
+.win{overflow:hidden;padding:0}
+.wbar{display:flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 16px;border-bottom:1px solid var(--edge2);font-size:13px;color:var(--ink2)}
+.wbar svg{width:16px;height:16px}
+.wbar span{margin-right:auto}
+.wctl{display:flex}
+.wctl i{width:40px;height:30px;display:grid;place-items:center;font-style:normal;color:var(--ink3);font-size:14px}
+.wbody{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:380px;background:color-mix(in srgb,var(--glass) 35%,transparent)}
+.side{padding:14px;border-right:1px solid var(--edge2);display:grid;align-content:start;gap:6px}
+.side small{font-size:13px;color:var(--ink3);padding:4px 8px}
+.pack{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;font-size:14px}
+.pack.on{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2)}
+.pack i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 13px/1 inherit;font-style:normal;color:#fff;flex:none}
+.pack span{display:grid;line-height:1.25}
+.pack em{font-style:normal;font-size:12px;color:var(--ink3)}
+.main{padding:64px clamp(16px,3vw,32px) 24px;display:grid;align-content:end;gap:14px}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border-radius:999px;padding:7px 8px 7px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.island .prog{width:72px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.island .prog b{display:block;height:100%;width:64%;background:var(--accent);border-radius:9px}
+.island .pct{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7);padding-right:6px}
+.main h3{font-size:clamp(26px,3.4vw,36px)}
+.main .sub{color:var(--ink2);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2);color:var(--ink2)}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stub{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--ink3)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.shot{padding:14px;display:grid;gap:10px}
+.shot b{font-weight:600;font-size:15px}
+.shot p{font-size:13px;color:var(--ink3)}
+.sk{display:grid;gap:7px}
+.sk i{display:block;height:10px;border-radius:6px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2)}
+.sk .row{display:flex;gap:8px;align-items:center}
+.sk .sq{width:30px;height:30px;border-radius:9px;flex:none}
+.sk .ln{flex:1;display:grid;gap:5px}
+.sk .tg{width:34px;height:20px;border-radius:99px;background:var(--accent);box-shadow:none;margin-left:auto}
+.sk .sl{flex:1;height:6px;position:relative}
+.sk .sl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--accent);border-radius:6px}
+
+/* features */
+.head{padding:20px 24px;margin-bottom:14px;display:grid;gap:6px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.head p{color:var(--ink2);max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{padding:22px;display:grid;align-content:start;gap:8px}
+.feat svg{width:30px;height:30px;color:var(--accent);margin-bottom:6px}
+.feat h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.feat p{color:var(--ink2);font-size:15px}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.col{padding:24px;display:grid;align-content:start;gap:14px}
+.col h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.col h3 svg{width:26px;height:26px;color:var(--accent);flex:none}
+.col>p{color:var(--ink2);font-size:15px}
+.col ul{list-style:none;margin:0;padding:0;display:grid}
+.col li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--edge2);font-size:15px}
+.col li svg{width:18px;height:18px;margin-top:3px}
+.col li.y svg{color:#30d158}
+.col li.n svg{color:var(--ink3)}
+
+/* telegram */
+.tgb{padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px 28px}
+.tgb .ic{width:72px;height:72px;border-radius:22px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.tgb .ic svg{width:40px;height:40px}
+.tgb h2{font-size:clamp(24px,3.4vw,34px)}
+.tgb p{color:var(--ink2);margin-top:6px}
+.btn.big{height:56px;padding:0 30px;font-size:17px}
+
+footer{padding:26px 0 40px}
+.foot{padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2)}
+.foot p{max-width:62em}
+.foot a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.foot a:hover{text-decoration:underline}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wbody{grid-template-columns:170px minmax(0,1fr)}
+  .tgb{grid-template-columns:auto minmax(0,1fr)}
+  .tgb .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:640px){
+  :root{--r:22px}
+  .grid,.cmp,.shots{grid-template-columns:minmax(0,1fr)}
+  .wbody{grid-template-columns:minmax(0,1fr);min-height:0}
+  .side{border-right:0;border-bottom:1px solid var(--edge2);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding:58px 12px 12px}
+  .side small{display:none}
+  .main{padding-top:20px;padding-bottom:36px}
+  .island{font-size:12px}
+  .island .prog{width:48px}
+  .acts .btn{flex:1 1 200px}
+  .tgb{grid-template-columns:minmax(0,1fr);text-align:left}
+  .tgb .btn{width:100%}
+  .nav .t{display:none}
+}
+@media (max-width:400px){
+  .nav .f{display:none}
+  .bar{padding-left:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M16 2.8 27.5 9.4v13.2L16 29.2 4.5 22.6V9.4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 10.5v11M10.5 16h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="tg" viewBox="0 0 24 24"><path d="M20.7 3.6 2.9 10.5c-1.1.4-1.1 1.4-.1 1.7l4.5 1.4 1.7 5.3c.2.6.4.8.8.8s.6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.5.2 1.7-.8L22.2 5c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.1l8.6-7.1c.4-.3-.1-.5-.6-.2l-10 6.3" fill="currentColor"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/><path d="m6 10.3 2.6 2.6L14 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="no" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/><path d="M6.5 10h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar glass">
+      <a class="brand" href="#top" aria-label="Xlorob — наверх"><svg aria-hidden="true"><use href="#logo"/></svg>Xlorob</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="f" href="#features">Возможности</a>
+        <a href="https://t.me/xloroblauncher" target="_blank" rel="noopener">Скачать</a>
+        <a class="tg" href="https://t.me/xloroblauncher" target="_blank" rel="noopener" aria-label="Telegram-канал XlorobLauncher"><svg aria-hidden="true"><use href="#tg"/></svg></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section>
+    <div class="wrap">
+      <div class="hero glass">
+        <h1>XlorobLauncher</h1>
+        <p class="lead">Лаунчер для Minecraft: сборки на Fabric, Quilt и Forge, моды из Modrinth и вход по нику — в одном окне.</p>
+        <div class="acts">
+          <a class="btn pri" href="https://t.me/xloroblauncher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dl"/></svg>Скачать</a>
+          <a class="btn sec" href="https://t.me/xloroblauncher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg"/></svg>Telegram-канал</a>
+        </div>
+        <ul class="meta">
+          <li>Версия <b>1.0.0</b></li>
+          <li>Windows 10/11</li>
+          <li><b>~98 МБ</b></li>
+          <li>Бесплатно</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Скриншоты">
+    <div class="wrap">
+      <div class="win glass">
+        <div class="wbar"><svg aria-hidden="true"><use href="#logo"/></svg><span>XlorobLauncher</span><div class="wctl" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></div></div>
+        <div class="wbody">
+          <div class="island" aria-hidden="true"><span>Fabric 1.21.1 · загрузка модов</span><span class="prog"><b></b></span><span class="pct">64%</span></div>
+          <div class="side">
+            <small>Сборки</small>
+            <div class="pack on"><i style="background:#0a84ff">F</i><span>Выживание<em>Fabric · 42 мода</em></span></div>
+            <div class="pack"><i style="background:#30a46c">V</i><span>Ванилла<em>Vanilla</em></span></div>
+            <div class="pack"><i style="background:#a35bd6">Q</i><span>Строим<em>Quilt · 18 модов</em></span></div>
+            <div class="pack"><i style="background:#d9822b">Fo</i><span>Техно<em>Forge · 120 модов</em></span></div>
+          </div>
+          <div class="main">
+            <h3>Выживание</h3>
+            <p class="sub">Последний запуск вчера · Java 21 · 6 ГБ ОЗУ</p>
+            <div class="chips"><span>Моды</span><span>Миры</span><span>Ресурспаки</span><span>Шейдеры</span><span>Настройки</span></div>
+            <div class="play"><span class="btn pri" aria-hidden="true">Играть</span><span class="btn sec" aria-hidden="true">Ник: Steve_2010</span></div>
+          </div>
+          <span class="stub">Заглушка — здесь будет скриншот</span>
+        </div>
+      </div>
+      <div class="shots">
+        <div class="shot glass" aria-label="Заглушка скриншота Modrinth">
+          <b>Modrinth</b>
+          <div class="sk">
+            <div class="row"><i class="sq"></i><div class="ln"><i style="width:70%"></i><i style="width:45%"></i></div></div>
+            <div class="row"><i class="sq"></i><div class="ln"><i style="width:60%"></i><i style="width:50%"></i></div></div>
+            <div class="row"><i class="sq"></i><div class="ln"><i style="width:75%"></i><i style="width:35%"></i></div></div>
+          </div>
+          <p>Заглушка скриншота</p>
+        </div>
+        <div class="shot glass" aria-label="Заглушка скриншота настроек">
+          <b>Настройки</b>
+          <div class="sk">
+            <div class="row"><div class="ln"><i style="width:40%"></i></div><i class="tg"></i></div>
+            <div class="row"><div class="ln"><i style="width:30%"></i></div><i class="sl" style="--w:55%"></i></div>
+            <div class="row"><div class="ln"><i style="width:45%"></i></div><i class="sl" style="--w:30%"></i></div>
+          </div>
+          <p>Заглушка скриншота</p>
+        </div>
+        <div class="shot glass" aria-label="Заглушка скриншота входа">
+          <b>Вход</b>
+          <div class="sk">
+            <i style="height:36px;border-radius:12px"></i>
+            <i style="height:36px;border-radius:99px;background:var(--accent);box-shadow:none"></i>
+            <i style="height:36px;border-radius:99px"></i>
+          </div>
+          <p>Заглушка скриншота</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head glass">
+        <h2>Возможности</h2>
+        <p>Всё, что нужно, чтобы поставить моды и играть, без отдельных установщиков.</p>
+      </div>
+      <div class="grid">
+        <article class="feat glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
+          <h3>Отдельные сборки</h3>
+          <p>Vanilla, Fabric, Quilt или Forge. У каждой сборки свои моды, миры и настройки — они не мешают друг другу.</p>
+        </article>
+        <article class="feat glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <h3>Modrinth внутри</h3>
+          <p>Моды, ресурспаки и шейдеры прямо в лаунчере. Модпаки ставятся в один клик, зависимости подтягиваются сами.</p>
+        </article>
+        <article class="feat glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M17 11.5h1.5a2.25 2.25 0 0 1 0 4.5H17M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>
+          <h3>Java сама</h3>
+          <p>Лаунчер знает, какая Java нужна каждой версии игры, и скачивает её автоматически.</p>
+        </article>
+        <article class="feat glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="5"/><rect x="8" y="6.5" width="8" height="3" rx="1.5" fill="currentColor" stroke="none"/></svg>
+          <h3>Интерфейс в стиле iOS</h3>
+          <p>Стекло, «Dynamic Island» с прогрессом загрузок и пиксельный пейзаж за стеклом, который меняется со временем суток.</p>
+        </article>
+        <article class="feat glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          <h3>Тонкая настройка</h3>
+          <p>Тема, акцент, обои и стекло. Для игры — ОЗУ, версия Java, JVM-аргументы и разрешение окна.</p>
+        </article>
+        <article class="feat glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
+          <h3>Discord Rich Presence</h3>
+          <p>Друзья в Discord видят, что вы играете и в какой сборке.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="login">
+    <div class="wrap">
+      <div class="head glass">
+        <h2>Офлайн или Microsoft</h2>
+        <p>Способ входа выбираете вы. Его можно сменить в любой момент.</p>
+      </div>
+      <div class="cmp">
+        <div class="col glass">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>По нику</h3>
+          <p>Как в классических лаунчерах: вводите ник и играете.</p>
+          <ul>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Аккаунт не нужен</li>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Одиночная игра и серверы без проверки лицензии</li>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Все сборки, моды и настройки лаунчера</li>
+            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Лицензионные серверы не пустят</li>
+            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Скин из профиля не подгружается</li>
+          </ul>
+        </div>
+        <div class="col glass">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" fill="currentColor"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="currentColor" opacity=".7"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="currentColor" opacity=".7"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="currentColor" opacity=".45"/></svg>Через Microsoft</h3>
+          <p>Вход в официальном окне Microsoft, для купленной Java Edition.</p>
+          <ul>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Любые серверы, включая лицензионные</li>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Ваш скин и плащ</li>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Все сборки, моды и настройки лаунчера</li>
+            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Нужна купленная игра</li>
+            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Пароль вводится только на сайте Microsoft</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telegram">
+    <div class="wrap">
+      <div class="tgb glass">
+        <div class="ic"><svg aria-hidden="true"><use href="#tg"/></svg></div>
+        <div>
+          <h2>Новости, обновления и скачивание — в канале</h2>
+          <p>Свежая версия лаунчера, список изменений и ответы на вопросы — в Telegram.</p>
+        </div>
+        <a class="btn pri big" href="https://t.me/xloroblauncher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg"/></svg>Открыть @xloroblauncher</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot glass">
+      <p>XlorobLauncher — неофициальный лаунчер. NOT AN OFFICIAL MINECRAFT PRODUCT. Не одобрен и не связан с Mojang или Microsoft.</p>
+      <a href="https://t.me/xloroblauncher" target="_blank" rel="noopener">t.me/xloroblauncher</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const cv = document.getElementById('sky');
+  const ctx = cv.getContext('2d');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, skyL, landL, clouds = [], night = 0, cloudCol = '#fff', raf = 0, last = 0;
+
+  const rnd = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const layer = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+
+  // ключевые цвета неба: [час, верх, низ]
+  const KEYS = [[0,'#070b1f','#141c3c'],[4.5,'#0b1230','#1e2550'],[6,'#33417e','#e0907a'],[7.5,'#3f86d8','#f4c79a'],[10,'#2f86e8','#a9d6f8'],[16,'#2f80e0','#b2d8f3'],[18.5,'#3b5fae','#f0a56c'],[20,'#232b66','#9a5a72'],[21.5,'#0b1230','#1e2550'],[24,'#070b1f','#141c3c']];
+  function skyAt(h){
+    for (let i = 0; i < KEYS.length - 1; i++){
+      const [h0,t0,b0] = KEYS[i], [h1,t1,b1] = KEYS[i+1];
+      if (h >= h0 && h <= h1){ const t = (h - h0) / (h1 - h0); return [mix(t0,t1,t), mix(b0,b1,t)]; }
+    }
+    return [KEYS[0][1], KEYS[0][2]];
+  }
+  const hourNow = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+  const nightAt = h => h < 5 || h > 21.5 ? 1 : h < 7 ? (7 - h) / 2 : h > 19.5 ? (h - 19.5) / 2 : 0;
+
+  function buildSky(){
+    const h = hourNow(); night = nightAt(h);
+    const [top, bot] = skyAt(h);
+    skyL = layer(); const c = skyL.getContext('2d');
+    const bands = 14;
+    for (let i = 0; i < bands; i++){ c.fillStyle = mix(top, bot, i / (bands - 1)); c.fillRect(0, Math.floor(H * 0.72 * i / bands), W, Math.ceil(H * 0.72 / bands) + 1); }
+    c.fillStyle = bot; c.fillRect(0, Math.floor(H * 0.72), W, H);
+    if (night > 0){
+      const r = rnd(7);
+      for (let i = 0; i < W * H / 260; i++){
+        const x = Math.floor(r() * W), y = Math.floor(r() * H * 0.62), b = r();
+        c.globalAlpha = night * (0.35 + b * 0.65); c.fillStyle = b > 0.93 ? '#ffe7b0' : '#ffffff';
+        c.fillRect(x, y, 1, 1);
+        if (b > 0.97){ c.fillRect(x - 1, y, 3, 1); c.fillRect(x, y - 1, 1, 3); }
+      }
+      c.globalAlpha = 1;
+    }
+    // солнце днём, луна ночью
+    const day = h >= 6 && h <= 20.5, t = day ? (h - 6) / 14.5 : ((h + 24 - 20.5) % 24) / 9.5;
+    const bx = Math.floor(W * (0.12 + 0.76 * t)), by = Math.floor(H * 0.58 - Math.sin(Math.PI * t) * H * 0.42);
+    const s = Math.max(6, Math.round(Math.min(W, H) * 0.06));
+    if (day){
+      c.fillStyle = 'rgba(255,236,170,.25)'; c.fillRect(bx - 2, by - 2, s + 4, s + 4);
+      c.fillStyle = h < 8 || h > 18 ? '#ffc078' : '#fff1b8'; c.fillRect(bx, by, s, s);
+    } else {
+      c.fillStyle = '#e6eaf5'; c.fillRect(bx, by, s, s);
+      c.fillStyle = '#c3c9dc'; c.fillRect(bx + 1, by + 1, 2, 2); c.fillRect(bx + s - 3, by + Math.floor(s / 2), 2, 1);
+    }
+    cloudCol = mix(h > 17 && h < 21 || h > 5 && h < 8 ? '#ffe2d0' : '#ffffff', '#3a4570', night * 0.85);
+  }
+
+  function buildLand(){
+    landL = layer(); const c = landL.getContext('2d');
+    const r = rnd(42), dark = '#0a1020', k = night * 0.72;
+    const L = [
+      { y: .60, a: .07, f: 1.3, col: '#8fb6c4', tree: 0 },
+      { y: .70, a: .06, f: 2.1, col: '#5e9a62', tree: .05, top: '#76b46e' },
+      { y: .82, a: .05, f: 3.0, col: '#3e7a43', tree: .09, top: '#58a052' }
+    ];
+    L.forEach((l, li) => {
+      const p1 = r() * 6, p2 = r() * 6, col = mix(l.col, dark, k), top = l.top ? mix(l.top, dark, k) : col;
+      const ys = [];
+      for (let x = 0; x < W; x++){
+        const u = x / W;
+        ys[x] = Math.floor(H * (l.y + l.a * Math.sin(u * l.f * 6.28 + p1) + l.a * .5 * Math.sin(u * l.f * 15 + p2)));
+        c.fillStyle = col; c.fillRect(x, ys[x], 1, H - ys[x]);
+        c.fillStyle = top; c.fillRect(x, ys[x], 1, li + 1);
+      }
+      if (!l.tree) return;
+      const leaf = mix(li === 1 ? '#3f7d3c' : '#2f6a30', dark, k), lite = mix(li === 1 ? '#5c9c4e' : '#4a8a3f', dark, k), trunk = mix('#5a3d26', dark, k);
+      const sz = li === 1 ? 1 : 2;
+      for (let x = 4; x < W - 4; x += 6 + Math.floor(r() * 18)){
+        if (r() > l.tree * 8) continue;
+        const y = ys[x], th = (3 + Math.floor(r() * 2)) * sz;
+        c.fillStyle = trunk; c.fillRect(x, y - th, sz, th);
+        const cw = 5 * sz, cy = y - th - 4 * sz;
+        c.fillStyle = leaf; c.fillRect(x - 2 * sz, cy, cw, 4 * sz); c.fillRect(x - sz, cy - sz, 3 * sz, sz);
+        c.fillStyle = lite; c.fillRect(x - 2 * sz, cy, 2 * sz, sz); c.fillRect(x - sz, cy - sz, sz, sz);
+      }
+    });
+  }
+
+  function makeClouds(){
+    const r = rnd(11); clouds = [];
+    const n = Math.max(4, Math.round(W / 70));
+    for (let i = 0; i < n; i++){
+      const w = 14 + Math.floor(r() * 26), h = 4 + Math.floor(r() * 4);
+      const blocks = [[0, h - 3, w, h]]; // [x, y, ширина, низ]
+      for (let j = 0; j < 3 + Math.floor(r() * 3); j++){ const bw = 5 + Math.floor(r() * w * .45); blocks.push([Math.floor(r() * (w - bw)), Math.floor(r() * (h - 3)), bw, h]); }
+      clouds.push({ x: r() * (W + 60) - 30, y: Math.floor(H * (0.06 + r() * 0.34)), w, blocks, v: 0.6 + r() * 1.4 });
+    }
+  }
+
+  function draw(dt){
+    ctx.drawImage(skyL, 0, 0);
+    ctx.fillStyle = cloudCol; ctx.globalAlpha = 0.85 - night * 0.25;
+    for (const cl of clouds){
+      cl.x += cl.v * dt; if (cl.x > W + 4) cl.x = -cl.w - 4;
+      const x = Math.round(cl.x);
+      for (const b of cl.blocks) ctx.fillRect(x + b[0], cl.y + b[1], b[2], b[3] - b[1]);
+    }
+    ctx.globalAlpha = 1;
+    ctx.drawImage(landL, 0, 0);
+  }
+
+  function loop(t){
+    const dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
+    draw(dt); raf = requestAnimationFrame(loop);
+  }
+  function start(){
+    cancelAnimationFrame(raf); last = 0;
+    if (rm.matches) draw(0); else raf = requestAnimationFrame(loop);
+  }
+  function resize(){
+    const S = innerWidth < 640 ? 3 : 4, vh = Math.max(innerHeight, document.documentElement.clientHeight);
+    const nw = Math.ceil(innerWidth / S), nh = Math.ceil(vh / S);
+    if (nw === W && nh === H) return;
+    W = cv.width = nw; H = cv.height = nh;
+    buildSky(); buildLand(); makeClouds(); start();
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  rm.addEventListener?.('change', start);
+  setInterval(() => { buildSky(); buildLand(); if (rm.matches) draw(0); }, 60000);
+  resize();
+}
+</script>
+</body>
+</html>

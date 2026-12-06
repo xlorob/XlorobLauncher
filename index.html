@@ -6,7 +6,7 @@
 <title>XlorobLauncher</title>
 <meta name="description" content="XlorobLauncher — лаунчер Minecraft для Windows. Сборки на Vanilla, Fabric, Quilt и Forge, моды с Modrinth, вход по нику или через Microsoft.">
 <meta name="theme-color" content="#0b1026">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z' fill='%23111' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M16 10v12M10 16h12' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z' fill='%23111' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='m10.5 11.5 11 9M21.5 11.5l-11 9' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* VOICE  спокойный продуктовый сайт, как экран настроек iOS
    IDEA   сам лаунчер: пиксельный пейзаж по времени суток, поверх — стекло
@@ -64,44 +64,41 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink3);margin:0;padding:0;list-style:none}
 .meta b{font-weight:600;color:var(--ink2)}
 
-/* window mock */
-.win{overflow:hidden;padding:0}
-.wbar{display:flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 16px;border-bottom:1px solid var(--edge2);font-size:13px;color:var(--ink2)}
-.wbar svg{width:16px;height:16px}
-.wbar span{margin-right:auto}
-.wctl{display:flex}
-.wctl i{width:40px;height:30px;display:grid;place-items:center;font-style:normal;color:var(--ink3);font-size:14px}
-.wbody{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:380px;background:color-mix(in srgb,var(--glass) 35%,transparent)}
-.side{padding:14px;border-right:1px solid var(--edge2);display:grid;align-content:start;gap:6px}
-.side small{font-size:13px;color:var(--ink3);padding:4px 8px}
-.pack{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;font-size:14px}
-.pack.on{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2)}
-.pack i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 13px/1 inherit;font-style:normal;color:#fff;flex:none}
-.pack span{display:grid;line-height:1.25}
-.pack em{font-style:normal;font-size:12px;color:var(--ink3)}
-.main{padding:64px clamp(16px,3vw,32px) 24px;display:grid;align-content:end;gap:14px}
-.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border-radius:999px;padding:7px 8px 7px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.island .prog{width:72px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
-.island .prog b{display:block;height:100%;width:64%;background:var(--accent);border-radius:9px}
-.island .pct{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7);padding-right:6px}
-.main h3{font-size:clamp(26px,3.4vw,36px)}
-.main .sub{color:var(--ink2);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2);color:var(--ink2)}
-.play{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.shot{padding:14px;display:grid;gap:10px}
-.shot b{font-weight:600;font-size:15px}
-.shot p{font-size:13px;color:var(--ink3)}
-.sk{display:grid;gap:7px}
-.sk i{display:block;height:10px;border-radius:6px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2)}
-.sk .row{display:flex;gap:8px;align-items:center}
-.sk .sq{width:30px;height:30px;border-radius:9px;flex:none}
-.sk .ln{flex:1;display:grid;gap:5px}
-.sk .tg{width:34px;height:20px;border-radius:99px;background:var(--accent);box-shadow:none;margin-left:auto}
-.sk .sl{flex:1;height:6px;position:relative}
-.sk .sl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--accent);border-radius:6px}
-
+/* gallery: настоящие скриншоты XlorobLauncher */
+.look{padding:clamp(12px,2vw,20px);display:grid;gap:14px}
+.look-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:8px 8px 0}
+.look-top h2{font-size:clamp(28px,4vw,40px)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2)}
+.seg button{font:600 14px/1 inherit;font-family:inherit;color:var(--ink2);background:none;border:0;border-radius:999px;height:36px;padding:0 15px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.shot{display:block;width:100%;padding:0;border:0;background:#0b0b12;cursor:zoom-in;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--edge2)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1320/840}
+.cap{font-size:15px;color:var(--ink2);padding:0 8px 6px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.th{padding:10px;display:grid;align-content:start;gap:8px;text-align:left;font:inherit;color:inherit;cursor:zoom-in}
+.th img{display:block;width:100%;height:auto;aspect-ratio:1320/840;border-radius:14px;background:#0b0b12}
+.th b{font-weight:600;font-size:15px;padding:2px 4px 0}
+.th span{font-size:13px;line-height:1.4;color:var(--ink3);padding:0 4px 4px}
+.th:hover img,.shot:hover img{filter:brightness(1.06)}
+.dets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.det{padding:14px;display:grid;align-content:start;gap:10px}
+.det .pic{display:grid;place-items:center;min-height:150px;padding:12px;border-radius:16px;background:rgba(10,10,18,.55);overflow:hidden}
+.det img{display:block;max-width:100%;height:auto}
+.det b{font-weight:600;font-size:15px;padding:0 4px}
+.det span{font-size:13px;line-height:1.4;color:var(--ink3);padding:0 4px 2px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px 76px;background:rgba(0,0,0,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.lb.open{display:grid}
+.lb figure{margin:0;display:grid;justify-items:center;gap:12px;max-width:1320px}
+.lb img{display:block;max-width:100%;max-height:calc(100svh - 120px);width:auto;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.lb figcaption{color:#fff;text-align:center;font-size:15px;line-height:1.4}
+.lb figcaption small{display:block;color:rgba(255,255,255,.62);font-size:13px}
+.nb{position:fixed;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nb:hover{background:rgba(255,255,255,.26)}
+.nb svg{width:22px;height:22px}
+.nb.prev{left:16px}.nb.next{right:16px}.nb.x{top:16px;right:16px;margin:0}
+body.lb-on{overflow:hidden}
 /* features */
 .head{padding:20px 24px;margin-bottom:14px;display:grid;gap:6px}
 .head h2{font-size:clamp(28px,4vw,40px)}
@@ -140,23 +137,24 @@ footer{padding:26px 0 40px}
 
 @media (max-width:860px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wbody{grid-template-columns:170px minmax(0,1fr)}
   .tgb{grid-template-columns:auto minmax(0,1fr)}
   .tgb .btn{grid-column:1/-1;justify-self:start}
 }
 @media (max-width:640px){
   :root{--r:22px}
-  .grid,.cmp,.shots{grid-template-columns:minmax(0,1fr)}
-  .wbody{grid-template-columns:minmax(0,1fr);min-height:0}
-  .side{border-right:0;border-bottom:1px solid var(--edge2);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding:58px 12px 12px}
-  .side small{display:none}
-  .main{padding-top:20px;padding-bottom:36px}
-  .island{font-size:12px}
-  .island .prog{width:48px}
+  .grid,.cmp,.dets{grid-template-columns:minmax(0,1fr)}
+  .look-top{padding:6px 4px 0}
+  .seg{width:100%}
+  .seg button{flex:1;padding:0 8px}
+  .lb{padding:64px 12px 84px}
+  .lb img{max-height:calc(100svh - 210px)}
+  .nb{top:auto;bottom:18px;margin:0}
+  .nb.prev{left:calc(50% - 60px)}.nb.next{right:calc(50% - 60px)}
+  .nb.x{bottom:auto;top:12px;right:12px}
   .acts .btn{flex:1 1 200px}
   .tgb{grid-template-columns:minmax(0,1fr);text-align:left}
   .tgb .btn{width:100%}
-  .nav .t{display:none}
+  .nav .f{display:none}
 }
 @media (max-width:400px){
   .nav .f{display:none}
@@ -169,7 +167,7 @@ footer{padding:26px 0 40px}
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 32 32"><path d="M16 2.8 27.5 9.4v13.2L16 29.2 4.5 22.6V9.4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 10.5v11M10.5 16h11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M16 2.8 27.5 9.4v13.2L16 29.2 4.5 22.6V9.4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m10.8 11.6 10.4 8.8M21.2 11.6l-10.4 8.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="tg" viewBox="0 0 24 24"><path d="M20.7 3.6 2.9 10.5c-1.1.4-1.1 1.4-.1 1.7l4.5 1.4 1.7 5.3c.2.6.4.8.8.8s.6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.5.2 1.7-.8L22.2 5c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.1l8.6-7.1c.4-.3-.1-.5-.6-.2l-10 6.3" fill="currentColor"/></symbol>
   <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/><path d="m6 10.3 2.6 2.6L14 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -181,6 +179,7 @@ footer{padding:26px 0 40px}
     <div class="bar glass">
       <a class="brand" href="#top" aria-label="Xlorob — наверх"><svg aria-hidden="true"><use href="#logo"/></svg>Xlorob</a>
       <nav class="nav" aria-label="Основная навигация">
+        <a class="f" href="#screens">Скриншоты</a>
         <a class="f" href="#features">Возможности</a>
         <a href="https://t.me/xloroblauncher" target="_blank" rel="noopener">Скачать</a>
         <a class="tg" href="https://t.me/xloroblauncher" target="_blank" rel="noopener" aria-label="Telegram-канал XlorobLauncher"><svg aria-hidden="true"><use href="#tg"/></svg></a>
@@ -209,55 +208,28 @@ footer{padding:26px 0 40px}
     </div>
   </section>
 
-  <section aria-label="Скриншоты">
+  <section id="screens">
     <div class="wrap">
-      <div class="win glass">
-        <div class="wbar"><svg aria-hidden="true"><use href="#logo"/></svg><span>XlorobLauncher</span><div class="wctl" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></div></div>
-        <div class="wbody">
-          <div class="island" aria-hidden="true"><span>Fabric 1.21.1 · загрузка модов</span><span class="prog"><b></b></span><span class="pct">64%</span></div>
-          <div class="side">
-            <small>Сборки</small>
-            <div class="pack on"><i style="background:#0a84ff">F</i><span>Выживание<em>Fabric · 42 мода</em></span></div>
-            <div class="pack"><i style="background:#30a46c">V</i><span>Ванилла<em>Vanilla</em></span></div>
-            <div class="pack"><i style="background:#a35bd6">Q</i><span>Строим<em>Quilt · 18 модов</em></span></div>
-            <div class="pack"><i style="background:#d9822b">Fo</i><span>Техно<em>Forge · 120 модов</em></span></div>
-          </div>
-          <div class="main">
-            <h3>Выживание</h3>
-            <p class="sub">Fabric 1.21.1 · Java 21 · 6 ГБ ОЗУ</p>
-            <div class="chips"><span>Моды</span><span>Миры</span><span>Ресурспаки</span><span>Шейдеры</span><span>Настройки</span></div>
-            <div class="play"><span class="btn pri" aria-hidden="true">Играть</span><span class="btn sec" aria-hidden="true">Ник: Steve_2010</span></div>
+      <div class="look glass">
+        <div class="look-top">
+          <h2>Как выглядит лаунчер</h2>
+          <div class="seg" id="seg" role="group" aria-label="Тема и обои">
+            <button type="button" data-i="0" aria-pressed="true">Тёмная</button>
+            <button type="button" data-i="1" aria-pressed="false">Светлая</button>
+            <button type="button" data-i="2" aria-pressed="false">Закат</button>
+            <button type="button" data-i="3" aria-pressed="false">Ночь</button>
           </div>
         </div>
+        <button type="button" class="shot" id="mainShot" aria-label="Открыть скриншот крупно"><img id="mainImg" src="img/home.webp" width="1320" height="840" alt="Главное окно XlorobLauncher, тёмная тема"></button>
+        <p class="cap" id="mainCap">Главная: последняя сборка, топ модов и модпаков с Modrinth.</p>
       </div>
-      <div class="shots">
-        <div class="shot glass" aria-label="Экран Modrinth">
-          <b>Modrinth</b>
-          <div class="sk">
-            <div class="row"><i class="sq"></i><div class="ln"><i style="width:70%"></i><i style="width:45%"></i></div></div>
-            <div class="row"><i class="sq"></i><div class="ln"><i style="width:60%"></i><i style="width:50%"></i></div></div>
-            <div class="row"><i class="sq"></i><div class="ln"><i style="width:75%"></i><i style="width:35%"></i></div></div>
-          </div>
-          <p>Поиск модов, модпаков, ресурспаков и шейдеров.</p>
-        </div>
-        <div class="shot glass" aria-label="Экран настроек">
-          <b>Настройки</b>
-          <div class="sk">
-            <div class="row"><div class="ln"><i style="width:40%"></i></div><i class="tg"></i></div>
-            <div class="row"><div class="ln"><i style="width:30%"></i></div><i class="sl" style="--w:55%"></i></div>
-            <div class="row"><div class="ln"><i style="width:45%"></i></div><i class="sl" style="--w:30%"></i></div>
-          </div>
-          <p>Тема, акцент, обои, ОЗУ, Java, JVM-аргументы.</p>
-        </div>
-        <div class="shot glass" aria-label="Экран входа">
-          <b>Вход</b>
-          <div class="sk">
-            <i style="height:36px;border-radius:12px"></i>
-            <i style="height:36px;border-radius:99px;background:var(--accent);box-shadow:none"></i>
-            <i style="height:36px;border-radius:99px"></i>
-          </div>
-          <p>Ник или аккаунт Microsoft.</p>
-        </div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="head glass" style="margin-top:14px"><h2>Вблизи</h2><p>Фрагменты тех же скриншотов в исходном размере.</p></div>
+      <div class="dets">
+        <div class="det glass"><div class="pic"><img src="img/d-island.webp" width="440" height="62" alt="Dynamic Island с задачей «Java 21 — Установлена»" loading="lazy"></div><b>Dynamic Island</b><span>Показывает загрузки и установку. Наведи курсор, и он раскроется списком задач.</span></div>
+        <div class="det glass"><div class="pic"><img src="img/d-card.webp" width="284" height="178" alt="Карточка сборки xlorob visuals" loading="lazy"></div><b>Карточка сборки</b><span>Версия, загрузчик, время в игре и кнопка запуска.</span></div>
+        <div class="det glass"><div class="pic"><img src="img/d-mod.webp" width="510" height="210" alt="Карточка мода Fabric API в обзоре Modrinth" loading="lazy"></div><b>Мод в обзоре Modrinth</b><span>Загрузки, лайки, категории и установка в выбранную сборку.</span></div>
+        <div class="det glass"><div class="pic"><img src="img/d-walls.webp" width="720" height="205" alt="Выбор обоев в настройках оформления" loading="lazy"></div><b>Обои</b><span>По времени суток, день, закат, ночь, цвет сборки или однотонный фон.</span></div>
       </div>
     </div>
   </section>
@@ -345,6 +317,13 @@ footer{padding:26px 0 40px}
     </div>
   </section>
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Скриншот">
+  <button type="button" class="nb x" id="lbX" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="nb prev" id="lbP" aria-label="Предыдущий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="nb next" id="lbN" aria-label="Следующий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
 
 <footer>
   <div class="wrap">
@@ -483,6 +462,72 @@ footer{padding:26px 0 40px}
   rm.addEventListener?.('change', start);
   setInterval(() => { buildSky(); buildLand(); if (rm.matches) draw(0); }, 60000);
   resize();
+}
+</script>
+<script>
+{
+  // Настоящие скриншоты XlorobLauncher 1.0.0 (снято встроенным режимом XL_SCREENSHOT)
+  const IT = [
+    ['home', 'Тёмная тема', 'Главная: последняя сборка, топ модов и модпаков с Modrinth.'],
+    ['light', 'Светлая тема', 'Главная в светлой теме с дневными обоями.'],
+    ['dusk', 'Обои «Закат»', 'Пиксельный пейзаж можно закрепить на закате.'],
+    ['night', 'Обои «Ночь»', 'Или на ночи, со звёздами.'],
+    ['library', 'Библиотека', 'Все сборки, поиск и сортировка.'],
+    ['create', 'Новая сборка', 'Название, загрузчик, версия Minecraft и загрузчика.'],
+    ['instance', 'Сборка', 'Моды включаются, выключаются и удаляются. Рядом ресурспаки, шейдеры, журнал и настройки.'],
+    ['discover', 'Обзор Modrinth', 'Поиск модов с фильтрами по версии и загрузчику.'],
+    ['project', 'Страница мода', 'Описание и все версии. Ставится в выбранную сборку.'],
+    ['modpacks', 'Модпаки', 'Модпак ставится отдельной сборкой.'],
+    ['accounts', 'Аккаунты', 'Вход через Microsoft или офлайн-ник.'],
+    ['appearance', 'Оформление', 'Тема, акцентный цвет, обои, размытие и плотность стекла.'],
+    ['java', 'Java и память', 'ОЗУ ползунками, Java скачивается сама.'],
+    ['jvm', 'Аргументы JVM', 'Свои флаги или пресеты: G1GC, Aikar’s flags, ZGC.'],
+    ['game', 'Игра', 'Разрешение окна, полноэкранный режим, аргументы игры.'],
+    ['lightset', 'Настройки в светлой теме', 'Тот же раздел оформления, светлая тема.'],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('thumbs').innerHTML = IT.slice(4).map(([s, t, d], k) =>
+    `<button type="button" class="th glass" data-k="${k + 4}"><img src="img/${s}-s.webp" width="520" height="331" loading="lazy" alt="${esc(t)}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
+
+  let cur = 0;
+  const seg = $('seg');
+  seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    cur = +b.dataset.i;
+    seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const [s, t, d] = IT[cur];
+    $('mainImg').src = `img/${s}.webp`; $('mainImg').alt = `XlorobLauncher: ${t}`; $('mainCap').textContent = d;
+  });
+  IT.slice(1, 4).forEach(([s]) => { const im = new Image(); im.src = `img/${s}.webp`; });
+
+  const lb = $('lb'); let at = 0, back = null;
+  function show(k) {
+    at = (k + IT.length) % IT.length;
+    const [s, t, d] = IT[at];
+    $('lbImg').src = `img/${s}.webp`; $('lbImg').alt = t;
+    $('lbCap').innerHTML = `${esc(t)}<small>${esc(d)} · ${at + 1} из ${IT.length}</small>`;
+  }
+  function open(k) { back = document.activeElement; show(k); lb.classList.add('open'); document.body.classList.add('lb-on'); $('lbX').focus(); }
+  function close() { lb.classList.remove('open'); document.body.classList.remove('lb-on'); back && back.focus(); }
+  $('mainShot').addEventListener('click', () => open(cur));
+  $('thumbs').addEventListener('click', (e) => { const b = e.target.closest('.th'); if (b) open(+b.dataset.k); });
+  $('lbX').addEventListener('click', close);
+  $('lbP').addEventListener('click', () => show(at - 1));
+  $('lbN').addEventListener('click', () => show(at + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+  addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  let tx = null;
+  lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
 }
 </script>
 </body>

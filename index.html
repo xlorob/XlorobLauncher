@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XlorobLauncher</title>
-<meta name="description" content="XlorobLauncher — бесплатный лаунчер для Windows: сборки на Vanilla, Fabric, Quilt и Forge, моды из Modrinth, вход по нику или через Microsoft.">
+<meta name="description" content="XlorobLauncher — лаунчер Minecraft для Windows. Сборки на Vanilla, Fabric, Quilt и Forge, моды с Modrinth, вход по нику или через Microsoft.">
 <meta name="theme-color" content="#0b1026">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z' fill='%23111' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M16 10v12M10 16h12' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -89,7 +89,6 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge2);color:var(--ink2)}
 .play{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.stub{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--ink3)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .shot{padding:14px;display:grid;gap:10px}
 .shot b{font-weight:600;font-size:15px}
@@ -195,7 +194,7 @@ footer{padding:26px 0 40px}
     <div class="wrap">
       <div class="hero glass">
         <h1>XlorobLauncher</h1>
-        <p class="lead">Лаунчер для Minecraft: сборки на Fabric, Quilt и Forge, моды из Modrinth и вход по нику — в одном окне.</p>
+        <p class="lead">Лаунчер Minecraft для Windows. Сборки на Fabric, Quilt и Forge, моды с Modrinth, вход по нику или через Microsoft.</p>
         <div class="acts">
           <a class="btn pri" href="https://t.me/xloroblauncher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#dl"/></svg>Скачать</a>
           <a class="btn sec" href="https://t.me/xloroblauncher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg"/></svg>Telegram-канал</a>
@@ -225,40 +224,39 @@ footer{padding:26px 0 40px}
           </div>
           <div class="main">
             <h3>Выживание</h3>
-            <p class="sub">Последний запуск вчера · Java 21 · 6 ГБ ОЗУ</p>
+            <p class="sub">Fabric 1.21.1 · Java 21 · 6 ГБ ОЗУ</p>
             <div class="chips"><span>Моды</span><span>Миры</span><span>Ресурспаки</span><span>Шейдеры</span><span>Настройки</span></div>
             <div class="play"><span class="btn pri" aria-hidden="true">Играть</span><span class="btn sec" aria-hidden="true">Ник: Steve_2010</span></div>
           </div>
-          <span class="stub">Заглушка — здесь будет скриншот</span>
         </div>
       </div>
       <div class="shots">
-        <div class="shot glass" aria-label="Заглушка скриншота Modrinth">
+        <div class="shot glass" aria-label="Экран Modrinth">
           <b>Modrinth</b>
           <div class="sk">
             <div class="row"><i class="sq"></i><div class="ln"><i style="width:70%"></i><i style="width:45%"></i></div></div>
             <div class="row"><i class="sq"></i><div class="ln"><i style="width:60%"></i><i style="width:50%"></i></div></div>
             <div class="row"><i class="sq"></i><div class="ln"><i style="width:75%"></i><i style="width:35%"></i></div></div>
           </div>
-          <p>Заглушка скриншота</p>
+          <p>Поиск модов, модпаков, ресурспаков и шейдеров.</p>
         </div>
-        <div class="shot glass" aria-label="Заглушка скриншота настроек">
+        <div class="shot glass" aria-label="Экран настроек">
           <b>Настройки</b>
           <div class="sk">
             <div class="row"><div class="ln"><i style="width:40%"></i></div><i class="tg"></i></div>
             <div class="row"><div class="ln"><i style="width:30%"></i></div><i class="sl" style="--w:55%"></i></div>
             <div class="row"><div class="ln"><i style="width:45%"></i></div><i class="sl" style="--w:30%"></i></div>
           </div>
-          <p>Заглушка скриншота</p>
+          <p>Тема, акцент, обои, ОЗУ, Java, JVM-аргументы.</p>
         </div>
-        <div class="shot glass" aria-label="Заглушка скриншота входа">
+        <div class="shot glass" aria-label="Экран входа">
           <b>Вход</b>
           <div class="sk">
             <i style="height:36px;border-radius:12px"></i>
             <i style="height:36px;border-radius:99px;background:var(--accent);box-shadow:none"></i>
             <i style="height:36px;border-radius:99px"></i>
           </div>
-          <p>Заглушка скриншота</p>
+          <p>Ник или аккаунт Microsoft.</p>
         </div>
       </div>
     </div>
@@ -267,39 +265,38 @@ footer{padding:26px 0 40px}
   <section id="features">
     <div class="wrap">
       <div class="head glass">
-        <h2>Возможности</h2>
-        <p>Всё, что нужно, чтобы поставить моды и играть, без отдельных установщиков.</p>
+        <h2>Что умеет</h2>
       </div>
       <div class="grid">
         <article class="feat glass">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
-          <h3>Отдельные сборки</h3>
-          <p>Vanilla, Fabric, Quilt или Forge. У каждой сборки свои моды, миры и настройки — они не мешают друг другу.</p>
+          <h3>Сборки</h3>
+          <p>Vanilla, Fabric, Quilt или Forge. Моды, миры и настройки у каждой сборки свои и между собой не пересекаются.</p>
         </article>
         <article class="feat glass">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <h3>Modrinth внутри</h3>
-          <p>Моды, ресурспаки и шейдеры прямо в лаунчере. Модпаки ставятся в один клик, зависимости подтягиваются сами.</p>
+          <h3>Modrinth</h3>
+          <p>Моды, ресурспаки и шейдеры ищутся и ставятся из лаунчера. Модпак ставится одной кнопкой. Зависимости лаунчер докачает сам.</p>
         </article>
         <article class="feat glass">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M17 11.5h1.5a2.25 2.25 0 0 1 0 4.5H17M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>
-          <h3>Java сама</h3>
-          <p>Лаунчер знает, какая Java нужна каждой версии игры, и скачивает её автоматически.</p>
+          <h3>Java</h3>
+          <p>Вручную ставить не надо. Лаунчер сам скачает ту Java, которая подходит под версию игры.</p>
         </article>
         <article class="feat glass">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="5"/><rect x="8" y="6.5" width="8" height="3" rx="1.5" fill="currentColor" stroke="none"/></svg>
-          <h3>Интерфейс в стиле iOS</h3>
-          <p>Стекло, «Dynamic Island» с прогрессом загрузок и пиксельный пейзаж за стеклом, который меняется со временем суток.</p>
+          <h3>Интерфейс в духе iOS</h3>
+          <p>Стеклянные панели и «Dynamic Island» с прогрессом загрузок. За стеклом пиксельный пейзаж, который меняется по времени суток, как фон на этой странице.</p>
         </article>
         <article class="feat glass">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
-          <h3>Тонкая настройка</h3>
-          <p>Тема, акцент, обои и стекло. Для игры — ОЗУ, версия Java, JVM-аргументы и разрешение окна.</p>
+          <h3>Настройки</h3>
+          <p>Внешний вид: тема, акцент, обои, стекло. Для игры: ОЗУ, Java, JVM-аргументы, разрешение окна.</p>
         </article>
         <article class="feat glass">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
           <h3>Discord Rich Presence</h3>
-          <p>Друзья в Discord видят, что вы играете и в какой сборке.</p>
+          <p>Пока игра запущена, это видно в профиле Discord.</p>
         </article>
       </div>
     </div>
@@ -309,29 +306,26 @@ footer{padding:26px 0 40px}
     <div class="wrap">
       <div class="head glass">
         <h2>Офлайн или Microsoft</h2>
-        <p>Способ входа выбираете вы. Его можно сменить в любой момент.</p>
+        <p>Два способа входа. Отличаются тем, на какие серверы пустит и будет ли скин.</p>
       </div>
       <div class="cmp">
         <div class="col glass">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>По нику</h3>
-          <p>Как в классических лаунчерах: вводите ник и играете.</p>
+          <p>Как в классических лаунчерах: только ник, без аккаунта.</p>
           <ul>
-            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Аккаунт не нужен</li>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Покупать игру не нужно</li>
             <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Одиночная игра и серверы без проверки лицензии</li>
-            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Все сборки, моды и настройки лаунчера</li>
-            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Лицензионные серверы не пустят</li>
-            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Скин из профиля не подгружается</li>
+            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>На лицензионные серверы не пустит</li>
+            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Скин из профиля не подтянется</li>
           </ul>
         </div>
         <div class="col glass">
           <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" fill="currentColor"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="currentColor" opacity=".7"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="currentColor" opacity=".7"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="currentColor" opacity=".45"/></svg>Через Microsoft</h3>
-          <p>Вход в официальном окне Microsoft, для купленной Java Edition.</p>
+          <p>Для тех, у кого куплена Java Edition. Вход через окно Microsoft.</p>
           <ul>
             <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Любые серверы, включая лицензионные</li>
-            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Ваш скин и плащ</li>
-            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Все сборки, моды и настройки лаунчера</li>
+            <li class="y"><svg aria-hidden="true"><use href="#ok"/></svg>Свой скин и плащ</li>
             <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Нужна купленная игра</li>
-            <li class="n"><svg aria-hidden="true"><use href="#no"/></svg>Пароль вводится только на сайте Microsoft</li>
           </ul>
         </div>
       </div>
@@ -344,7 +338,7 @@ footer{padding:26px 0 40px}
         <div class="ic"><svg aria-hidden="true"><use href="#tg"/></svg></div>
         <div>
           <h2>Новости, обновления и скачивание — в канале</h2>
-          <p>Свежая версия лаунчера, список изменений и ответы на вопросы — в Telegram.</p>
+          <p>Новые версии выкладываю туда, вместе со списком изменений.</p>
         </div>
         <a class="btn pri big" href="https://t.me/xloroblauncher" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg"/></svg>Открыть @xloroblauncher</a>
       </div>
